@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SMKN 2 Mojokerto - Keahlian & Prestasi</title>
+    <!-- Google Fonts & FontAwesome Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary-color: #0d47a1;
+            --secondary-color: #00e676;
+            --dark-color: #1e293b;
+            --light-color: #f8fafc;
+            --gray-color: #64748b;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--light-color);
+            color: var(--dark-color);
+            line-height: 1.6;
+        }
+
+        /* Navbar Modern */
+        header {
+            background-color: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark-color);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-color);
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(13, 71, 161, 0.8), rgba(15, 23, 42, 0.8)), 
+                        url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1350&q=80') center/cover no-repeat;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            padding: 0 1rem;
+        }
+
+        .hero-content {
+            max-width: 800px;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            color: #cbd5e1;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 0.8rem 2rem;
+            background-color: var(--secondary-color);
+            color: var(--dark-color);
+            text-decoration: none;
+            font-weight: 600;
+            border-radius: 50px;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 15px -3px rgba(0, 230, 118, 0.3);
+        }
+
+        /* Global Section Layout */
+        section {
+            padding: 5rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-title h2 {
+            font-size: 2.2rem;
+            color: var(--primary-color);
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title h2::after {
+            content: '';
+            width: 50%;
+            height: 4px;
+            background-color: var(--secondary-color);
+            position: absolute;
+            bottom: -8px;
+            left: 25%;
+            border-radius: 2px;
+        }
+
+        /* Profil / Tentang Kami */
+        .profil-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .profil-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+        }
+
+        /* Jurusan (Cards) */
+        .jurusan-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .jurusan-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s;
+        }
+
+        .jurusan-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .jurusan-card i {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        .jurusan-card h3 {
+            margin-bottom: 0.5rem;
+        }
+
+        /* Kontak & Footer */
+        .kontak-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .info-item i {
+            font-size: 1.2rem;
+            color: var(--primary-color);
+        }
+
+        footer {
+            background-color: var(--dark-color);
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 3rem;
+        }
+
+        /* Responsive Breakpoints */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none; /* Dapat dikembangkan dengan JS Mobile Menu */
+            }
+            .hero h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header / Navigasi -->
+    <header>
+        <nav class="navbar">
+            <div class="logo">
+                <i class="fa-solid fa-graduation-cap"></i> SMKN 2 MOJOKERTO
+            </div>
+            <ul class="nav-links">
+                <li><a href="#home">Beranda</a></li>
+                <li><a href="#profil">Profil</a></li>
+                <li><a href="#jurusan">Jurusan</a></li>
+                <li><a href="#kontak">Kontak</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>SMK Negeri 2 Mojokerto</h1>
+            <p>Menciptakan Lulusan Unggul, Berkarakter, dan Siap Kerja di Era Digital.</p>
+            <a href="#jurusan" class="btn">Jelajahi Jurusan</a>
+        </div>
+    </section>
+
+    <!-- Profil Section -->
+    <section id="profil">
+        <div class="section-title">
+            <h2>Profil Sekolah</h2>
+        </div>
+        <div class="profil-container">
+            <div class="profil-card">
+                <h3><i class="fa-solid fa-bullseye"></i> Visi</h3>
+                <p>Menjadi lembaga pendidikan kejuruan yang menghasilkan SDM profesional, berakhlak mulia, berjiwa wirausaha, serta berdaya saing di tingkat nasional maupun internasional.</p>
+            </div>
+            <div class="profil-card">
+                <h3><i class="fa-solid fa-rocket"></i> Misi</h3>
+                <p>Menyelenggarakan pendidikan berbasis kompetensi industri, menanamkan nilai-nilai karakter, dan memperluas kemitraan dengan Dunia Usaha/Dunia Industri (DUDI).</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Jurusan Section -->
+    <section id="jurusan">
+        <div class="section-title">
+            <h2>Konsentrasi Keahlian</h2>
+        </div>
+        <div class="jurusan-grid">
+            <div class="jurusan-card">
+                <i class="fa-solid fa-laptop-code"></i>
+                <h3>PPLG / RPL</h3>
+                <p>Pengembangan Perangkat Lunak & Gim (Rekayasa Perangkat Lunak).</p>
+            </div>
+            <div class="jurusan-card">
+                <i class="fa-solid fa-network-wired"></i>
+                <h3>TJKT / TKJ</h3>
+                <p>Teknik Jaringan Komputer & Telekomunikasi.</p>
+            </div>
+            <div class="jurusan-card">
+                <i class="fa-solid fa-camera"></i>
+                <h3>DKV / Multimedia</h3>
+                <p>Desain Komunikasi Visual dan Produksi Konten Kreatif.</p>
+            </div>
+            <div class="jurusan-card">
+                <i class="fa-solid fa-utensils"></i>
+                <h3>Kuliner / Tata Boga</h3>
+                <p>Pengolahan, Penyajian Makanan, dan Manajemen Usaha Kuliner.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Kontak Section -->
+    <section id="kontak">
+        <div class="section-title">
+            <h2>Hubungi Kami</h2>
+        </div>
+        <div class="kontak-grid">
+            <div>
+                <h3>Informasi Kontak</h3>
+                <br>
+                <div class="info-item">
+                    <i class="fa-solid fa-location-dot"></i>
+                    <span>Jl. Pulorejo, Kec. Prajurit Candi, Kota Mojokerto, Jawa Timur</span>
+                </div>
+                <div class="info-item">
+                    <i class="fa-solid fa-envelope"></i>
+                    <span>info@smkn2mojokerto.sch.id</span>
+                </div>
+                <div class="info-item">
+                    <i class="fa-solid fa-phone"></i>
+                    <span>(0321) 1234567</span>
+                </div>
+            </div>
+            <div>
+                <h3>Jam Operasional</h3>
+                <br>
+                <p>Senin - Jumat: 07.00 - 15.30 WIB</p>
+                <p>Sabtu - Minggu: Libur</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 SMKN 2 Mojokerto. All Rights Reserved.</p>
+    </footer>
+
+</body>
+</html>
